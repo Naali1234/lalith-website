@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, name TEXT NOT NULL, pr
 CREATE TABLE IF NOT EXISTS collections (id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', image TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, pass TEXT NOT NULL, expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS attempts (ip TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS files (name TEXT PRIMARY KEY, type TEXT NOT NULL, data BLOB NOT NULL);
 INSERT INTO products (id,name,price,category,details,image,position) SELECT 'sample-1','Pink Gemstone Ring','','Gemstone Jewellery','A delicate ring featuring a pink-toned centre stone.','/images/img-b4cc02ffee.jpg',0 WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key='seeded');
 INSERT INTO products (id,name,price,category,details,image,position) SELECT 'sample-2','Blue Sapphire Jewellery Set','','Gemstone Jewellery','A coordinated blue gemstone jewellery set.','/images/img-069563414a.jpg',1 WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key='seeded');
 INSERT INTO products (id,name,price,category,details,image,position) SELECT 'sample-3','Blue Sapphire Ring','','Gemstone Jewellery','A blue centre-stone ring in a presentation box.','/images/img-6b3b311d01.jpg',2 WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key='seeded');
@@ -20,8 +21,6 @@ INSERT OR IGNORE INTO settings (key,value) VALUES ('storyText','"LALITH Ceylon G
 INSERT OR IGNORE INTO settings (key,value) VALUES ('whatsapp','"97433736605"');
 INSERT OR IGNORE INTO settings (key,value) VALUES ('openingHours','"10:00 AM – 10:00 PM"');
 INSERT OR IGNORE INTO settings (key,value) VALUES ('location','"Old Airport, Qatar"');
-INSERT OR IGNORE INTO settings (key,value) VALUES ('companyVideoUrl','""');
-INSERT OR IGNORE INTO settings (key,value) VALUES ('companyVideoTitle','"Discover LALITH"');
 INSERT OR IGNORE INTO settings (key,value) VALUES ('logo','"/images/img-0d13a0117c.jpg"');
 INSERT OR IGNORE INTO settings (key,value) VALUES ('storyImage','"/images/img-99498d36fd.jpg"');
 INSERT OR IGNORE INTO settings (key,value) VALUES ('categoryImages','["/images/img-069563414a.jpg", "/images/img-b4cc02ffee.jpg", "/images/img-99498d36fd.jpg", "/images/img-7dc8ae75cf.jpg"]');
