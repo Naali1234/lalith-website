@@ -28,9 +28,6 @@ function render(){
  const wa=whatsappUrl("jewellery collection");document.getElementById("headerWhatsapp").href=wa;
  document.getElementById("year").textContent=new Date().getFullYear();
  const localNumber=(state.whatsapp||"97433736605").replace(/\D/g,"");const phoneDisplay=localNumber.startsWith("974")?"+"+localNumber:"+974 "+localNumber;document.getElementById("footerPhone").textContent=phoneDisplay;document.getElementById("footerPhone").href="tel:"+phoneDisplay.replace(/\s/g,"");document.getElementById("footerHours").textContent=state.openingHours||"10:00 AM – 10:00 PM";document.getElementById("footerLocation").textContent=state.location||"Old Airport, Qatar";
- const videoSection=document.getElementById("companyVideoSection"),videoDisplay=document.getElementById("companyVideoDisplay");
- const videoUrl=(state.companyVideoUrl||"").trim();
- if(videoUrl){videoSection.classList.remove("hidden");document.getElementById("companyVideoHeading").textContent=state.companyVideoTitle||"Discover LALITH";let embed=`<video controls playsinline preload="metadata" src="${safeText(videoUrl)}"></video>`;videoDisplay.innerHTML=`<div class="company-video-frame">${embed}</div>`;}else{videoSection.classList.add("hidden");videoDisplay.innerHTML="";}
  const socialMap=state.socialLinks||{};const socialLabels={facebook:"Facebook",instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok",snapchat:"Snapchat"};document.getElementById("socialLinksDisplay").innerHTML=Object.entries(socialLabels).filter(([k])=>socialMap[k]).map(([k,label])=>`<a href="${safeText(socialMap[k])}" target="_blank" rel="noopener noreferrer">${label}</a>`).join("");
  renderProducts();
  renderCollections();
@@ -41,7 +38,7 @@ function fillAdmin(){
  document.getElementById("editHeroTitle").value=state.heroTitle;document.getElementById("editHeroText").value=state.heroText;
  document.getElementById("editStoryTitle").value=state.storyTitle;document.getElementById("editStoryText").value=state.storyText;
  document.getElementById("whatsappNumber").value=state.whatsapp;document.getElementById("openingHoursInput").value=state.openingHours||"10:00 AM – 10:00 PM";document.getElementById("shopLocationInput").value=state.location||"Old Airport, Qatar";
- document.getElementById("companyVideoTitle").value=state.companyVideoTitle||"Discover LALITH";document.getElementById("companyVideoFile").value="";document.getElementById("companyVideoStatus").textContent=state.companyVideoUrl?"A company video is currently saved.":"No video uploaded yet.";renderAdminCollections();
+ renderAdminCollections();
  const socials=state.socialLinks||{};document.getElementById("socialFacebook").value=socials.facebook||"";document.getElementById("socialInstagram").value=socials.instagram||"";document.getElementById("socialYoutube").value=socials.youtube||"";document.getElementById("socialTiktok").value=socials.tiktok||"";document.getElementById("socialSnapchat").value=socials.snapchat||"";
 }
 const $=id=>document.getElementById(id);
@@ -54,7 +51,25 @@ async function api(path,options={}){
  return data;
 }
 const send=(path,method,body)=>api(path,{method,headers:{"content-type":"application/json"},body:JSON.stringify(body)});
-const upload=file=>api("/api/upload",{method:"POST",headers:{"content-type":file.type},body:file}).then(r=>r.url);
+// Photos are shrunk in the browser so they fit comfortably in the database.
+const MAX_BYTES=500*1024;
+async function shrink(file){
+ const img=await createImageBitmap(file).catch(()=>{throw new Error("Could not read this image. Use a JPG or PNG photo.")});
+ for(const [edge,quality] of [[1600,.85],[1600,.7],[1200,.75],[900,.7],[600,.65]]){
+  const scale=Math.min(1,edge/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
+  const make=type=>new Promise(done=>c.toBlob(done,type,quality));
+  let blob=await make("image/webp");
+  if(blob.type!=="image/webp"){ // some browsers cannot create WebP
+   if(file.type==="image/png")blob=await make("image/png");
+   if(file.type!=="image/png"||blob.size>MAX_BYTES){x.globalCompositeOperation="destination-over";x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);blob=await make("image/jpeg")}
+  }
+  if(blob.size<=MAX_BYTES)return blob;
+ }
+ throw new Error("This image is too large");
+}
+const upload=async file=>{const blob=await shrink(file);return (await api("/api/upload",{method:"POST",headers:{"content-type":blob.type},body:blob})).url};
 const uploadFrom=async id=>{const f=$(id).files[0];return f?upload(f):""};
 async function run(task){try{await task()}catch(e){toast(e.message)}}
 async function refresh(){state=await api("/api/site");render();if(!$("adminView").classList.contains("hidden")){renderAdminProducts();renderAdminCollections()}}
@@ -97,14 +112,6 @@ $("saveDesign").onclick=()=>run(async()=>{
  await saveSettings(changes,"Website design updated");
  ["logoUpload","heroUpload","storyUpload","catUpload1","catUpload2","catUpload3","catUpload4"].forEach(id=>$(id).value="");
 });
-$("saveCompanyVideo").onclick=()=>run(async()=>{
- if(!$("companyVideoFile").files[0])return toast("Please choose a video file to upload");
- toast("Uploading video…");
- const url=await uploadFrom("companyVideoFile");
- await saveSettings({companyVideoUrl:url,companyVideoTitle:$("companyVideoTitle").value.trim()||"Discover LALITH"},"Company video saved");
- $("companyVideoStatus").textContent="A company video is currently saved.";
-});
-$("removeCompanyVideo").onclick=()=>run(async()=>{await saveSettings({companyVideoUrl:""},"Company video removed");$("companyVideoFile").value="";$("companyVideoStatus").textContent="No video uploaded."});
 $("saveCollection").onclick=()=>run(async()=>{
  const id=$("editCollectionId").value,old=state.collections.find(c=>c.id===id);
  if(!$("collectionName").value.trim())return toast("Enter a collection or service name");
@@ -128,8 +135,8 @@ $("importData").onchange=e=>run(async()=>{
  const cache=new Map();
  const store=async v=>{if(!v||!v.startsWith("data:"))return v;if(!cache.has(v))cache.set(v,await upload(await (await fetch(v)).blob()));return cache.get(v)};
  const changes={};
- for(const k of ["heroTitle","heroText","storyTitle","storyText","whatsapp","openingHours","location","companyVideoTitle","socialLinks"])if(k in data)changes[k]=data[k];
- for(const k of ["logo","heroImage","storyImage","companyVideoUrl"])if(data[k])changes[k]=await store(data[k]);
+ for(const k of ["heroTitle","heroText","storyTitle","storyText","whatsapp","openingHours","location","socialLinks"])if(k in data)changes[k]=data[k];
+ for(const k of ["logo","heroImage","storyImage"])if(data[k])changes[k]=await store(data[k]);
  if(data.categoryImages?.length===4)changes.categoryImages=await Promise.all(data.categoryImages.map(store));
  await send("/api/settings","PUT",changes);
  for(const p of state.products)await api("/api/products/"+p.id,{method:"DELETE"});

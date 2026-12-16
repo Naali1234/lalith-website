@@ -24,7 +24,6 @@
   <div class="hero-photo"><img id="heroImage" alt="Gemstone jewellery showcase"></div>
  </div>
 </section>
-<section id="companyVideoSection" class="section hidden"><div class="section-head"><div class="eyebrow">OUR COMPANY</div><h2 id="companyVideoHeading">Discover LALITH</h2></div><div id="companyVideoDisplay"></div></section>
 <div class="trust-strip"><div class="trust-item"><b>Ceylon Gem Inspiration</b><span>Colourful stones and timeless beauty</span></div><div class="trust-item"><b>Distinctive Jewellery</b><span>Pieces for meaningful moments</span></div><div class="trust-item"><b>Personal Enquiries</b><span>Speak with our jewellery team</span></div></div>
 <section class="section" id="collections">
  <div class="section-head"><div class="eyebrow">EXPLORE OUR WORLD</div><h2>Gemstone Collections</h2><p>Discover beautiful colours and jewellery styles. Browse the collection and contact us for availability and details.</p></div>
@@ -60,7 +59,7 @@
   <div id="loginView"><div class="admin-note"><b>Administrator access</b><br>Enter the admin password to manage the website.</div><div class="field"><label>Admin password</label><input id="adminPassword" type="password" placeholder="Enter password"></div><button class="pill" id="loginBtn">Sign in</button></div>
   <div id="adminView" class="hidden">
    <div class="admin-note">Changes are saved to the live website and visible to all visitors.</div>
-   <div class="admin-tabs"><button class="active" data-tab="productsTab">Item management</button><button data-tab="designTab">Screen photo management</button><button data-tab="videoTab">Company video</button><button data-tab="collectionsTab">Collections & services</button><button data-tab="socialTab">Social media</button><button data-tab="contactTab">Contact details</button><button data-tab="securityTab">Password</button></div>
+   <div class="admin-tabs"><button class="active" data-tab="productsTab">Item management</button><button data-tab="designTab">Screen photo management</button><button data-tab="collectionsTab">Collections & services</button><button data-tab="socialTab">Social media</button><button data-tab="contactTab">Contact details</button><button data-tab="securityTab">Password</button></div>
    <div id="productsTab" class="tab-content">
     <h3 style="font:500 21px Georgia,serif;color:#34463D">Existing item management</h3><p>View existing jewellery, edit its name, price, details or photograph, or remove an item.</p><div class="admin-products" id="adminProductList"></div>
     <hr style="border:0;border-top:1px solid #E7D9BF;margin:20px 0">
@@ -81,13 +80,6 @@
     <h3 style="font:500 18px Georgia,serif;color:#34463D">Collection / service images</h3>
     <div class="admin-grid"><div class="field"><label>Sapphire collection image</label><input id="catUpload1" type="file" accept="image/*"></div><div class="field"><label>Colourful gems image</label><input id="catUpload2" type="file" accept="image/*"></div><div class="field"><label>Statement rings image</label><input id="catUpload3" type="file" accept="image/*"></div><div class="field"><label>Fine jewellery image</label><input id="catUpload4" type="file" accept="image/*"></div></div>
     <div class="admin-actions"><button class="pill" id="saveDesign">Save website design</button></div>
-   </div>
-   <div id="videoTab" class="tab-content hidden">
-    <h3 style="font:500 21px Georgia,serif;color:#34463D">Company video management</h3>
-    <p>Upload the company introduction video directly from your computer or phone. Supported formats: MP4, WebM and OGG. Maximum size 50 MB.</p>
-    <div class="field"><label>Video heading</label><input id="companyVideoTitle" placeholder="Discover LALITH"></div>
-    <div class="field"><label>Upload company video</label><input id="companyVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg"><small id="companyVideoStatus">No new video selected.</small></div>
-    <div class="admin-actions"><button class="pill" id="saveCompanyVideo">Upload and save video</button><button class="pill outline" id="removeCompanyVideo">Remove video</button></div>
    </div>
    <div id="collectionsTab" class="tab-content hidden">
     <h3 style="font:500 21px Georgia,serif;color:#34463D">Collection and service management</h3>
