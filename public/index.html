@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#34463D">
+<title>LALITH | Ceylon Gem and Jewellery</title>
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="topbar">A CEYLON GEMSTONE STORY • DISCOVER THE BEAUTY OF FINE JEWELLERY</div>
+<header class="header">
+  <nav class="nav">
+    <div class="brand"><img id="brandLogo" alt="LALITH original logo"><div><strong>LALITH</strong><small>CEYLON GEM AND JEWELLERY</small></div></div>
+    <div class="links"><a href="#home">Home</a><a href="#collections">Collections</a><a href="#products">Jewellery</a><a href="#story">Our Story</a><a href="#siteFooter">Contact</a></div>
+    <div class="nav-actions"><a class="pill outline" href="#products">Explore pieces</a><a class="pill" id="headerWhatsapp" href="#siteFooter">WhatsApp us</a></div>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div><div class="eyebrow" id="heroEyebrow">THE COLOURS OF CEYLON</div><h1 id="heroTitle">Discover a world of <em>precious beauty.</em></h1><p id="heroText">Explore gemstone jewellery inspired by the colour, character and natural beauty of Ceylon. Find a special piece to treasure.</p><div class="hero-buttons"><a class="pill gold" href="#products">Explore jewellery</a><a class="pill outline" style="border-color:#D8BD8A;color:#fff" href="#siteFooter">Enquire with us</a></div></div>
+  <div class="hero-photo"><img id="heroImage" alt="Gemstone jewellery showcase"></div>
+ </div>
+</section>
+<section id="companyVideoSection" class="section hidden"><div class="section-head"><div class="eyebrow">OUR COMPANY</div><h2 id="companyVideoHeading">Discover LALITH</h2></div><div id="companyVideoDisplay"></div></section>
+<div class="trust-strip"><div class="trust-item"><b>Ceylon Gem Inspiration</b><span>Colourful stones and timeless beauty</span></div><div class="trust-item"><b>Distinctive Jewellery</b><span>Pieces for meaningful moments</span></div><div class="trust-item"><b>Personal Enquiries</b><span>Speak with our jewellery team</span></div></div>
+<section class="section" id="collections">
+ <div class="section-head"><div class="eyebrow">EXPLORE OUR WORLD</div><h2>Gemstone Collections</h2><p>Discover beautiful colours and jewellery styles. Browse the collection and contact us for availability and details.</p></div>
+ <div class="categories" id="categories">
+  <div class="category"><img id="cat1" alt="Blue gemstone jewellery"><span>Sapphire</span></div>
+  <div class="category"><img id="cat2" alt="Pink gemstone jewellery"><span>Colourful Gems</span></div>
+  <div class="category"><img id="cat3" alt="Green gemstone jewellery"><span>Statement Rings</span></div>
+  <div class="category"><img id="cat4" alt="Fine jewellery"><span>Fine Jewellery</span></div>
+ </div>
+</section>
+<section class="section" id="products" style="padding-top:20px">
+ <div class="section-head"><div class="eyebrow">THE LALITH SELECTION</div><h2>Featured Jewellery</h2><p>View selected pieces from the client’s supplied product photographs. Product prices can be added by the administrator.</p></div>
+ <div class="product-tools"><div class="filters"><button class="filter active" data-filter="All">All pieces</button><button class="filter" data-filter="Gemstone Jewellery">Gemstone jewellery</button></div><input class="search" id="searchProducts" placeholder="Search jewellery…"></div>
+ <div class="products" id="productGrid"></div>
+</section>
+<section class="section" id="customCollectionsSection"><div class="section-head"><div class="eyebrow">EXPLORE LALITH</div><h2>Our Collections</h2></div><div id="customCollectionsGrid" class="custom-collections-grid"></div></section>
+<section class="story" id="story"><div class="story-inner"><div class="story-img"><img id="storyImage" alt="LALITH gemstone jewellery"></div><div><div class="eyebrow">OUR STORY</div><h2 id="storyTitle">Inspired by the beauty of Ceylon.</h2><p id="storyText">LALITH Ceylon Gem and Jewellery celebrates the colour and character of gemstones through distinctive jewellery pieces. Explore our collection and contact us to learn more about an item.</p><a class="pill" href="#siteFooter">Get in touch</a></div></div></section>
+</main>
+<footer class="footer" id="siteFooter">
+ <div class="footer-contact">
+  <div class="footer-details"><div class="eyebrow">VISIT LALITH</div><h2>We would love to welcome you.</h2>
+   <p><strong>Call / WhatsApp:</strong> <a id="footerPhone" href="tel:+97433736605">+974 3373 6605</a></p>
+   <p><strong>Opening hours:</strong> <span id="footerHours">10:00 AM – 10:00 PM</span></p>
+   <p><strong>Location:</strong> <span id="footerLocation">Old Airport, Qatar</span></p>
+  </div>
+ </div>
+ <div class="footer-bottom">© <span id="year"></span> LALITH CEYLON GEM AND JEWELLERY • CR 259274 <div id="socialLinksDisplay" class="social-links"></div></div>
+</footer>
+<button class="admin-trigger" id="adminTrigger">Admin panel</button>
+<div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin panel"><div class="modal">
+ <div class="modal-head"><h2 id="modalTitle">LALITH Website Admin</h2><button class="close" id="closeAdmin" aria-label="Close">×</button></div>
+ <div class="modal-body">
+  <div id="loginView"><div class="admin-note"><b>Administrator access</b><br>Enter the admin password to manage the website.</div><div class="field"><label>Admin password</label><input id="adminPassword" type="password" placeholder="Enter password"></div><button class="pill" id="loginBtn">Sign in</button></div>
+  <div id="adminView" class="hidden">
+   <div class="admin-note">Changes are saved to the live website and visible to all visitors.</div>
+   <div class="admin-tabs"><button class="active" data-tab="productsTab">Item management</button><button data-tab="designTab">Screen photo management</button><button data-tab="videoTab">Company video</button><button data-tab="collectionsTab">Collections & services</button><button data-tab="socialTab">Social media</button><button data-tab="contactTab">Contact details</button><button data-tab="securityTab">Password</button></div>
+   <div id="productsTab" class="tab-content">
+    <h3 style="font:500 21px Georgia,serif;color:#34463D">Existing item management</h3><p>View existing jewellery, edit its name, price, details or photograph, or remove an item.</p><div class="admin-products" id="adminProductList"></div>
+    <hr style="border:0;border-top:1px solid #E7D9BF;margin:20px 0">
+    <h3 id="productFormTitle" style="font:500 19px Georgia,serif;color:#34463D">Add a new item</h3>
+    <input type="hidden" id="editProductId">
+    <div class="admin-grid"><div class="field"><label>Product name</label><input id="pName" placeholder="e.g. Blue Sapphire Ring"></div><div class="field"><label>Selling price (QAR)</label><input id="pPrice" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Enter item price"><small>Enter the price to display it on the product card. Leave blank to show “Price on enquiry”.</small></div></div>
+    <div class="admin-grid"><div class="field"><label>Category</label><input id="pCategory" value="Gemstone Jewellery"></div><div class="field"><label>Product image</label><input id="pImage" type="file" accept="image/*"></div></div>
+    <div class="field"><label>Product details</label><textarea id="pDetails" placeholder="Describe the item, gemstone, materials and other confirmed details"></textarea></div>
+    <div class="admin-actions"><button class="pill" id="saveProduct">Save item</button><button class="pill outline" id="cancelEdit">Clear form</button></div>
+   </div>
+   <div id="designTab" class="tab-content hidden">
+    <h3 style="font:500 21px Georgia,serif;color:#34463D">Screen photo management</h3><p>Update the homepage photograph, story photograph and collection photographs. The LALITH client logo remains unchanged unless an approved replacement is supplied.</p>
+    <div class="field"><label>Replace website logo (original client logo is currently used)</label><input id="logoUpload" type="file" accept="image/*"><small>Keep the client's original logo unchanged unless the client supplies an approved replacement.</small></div>
+    <div class="field"><label>Main headline</label><input id="editHeroTitle"></div><div class="field"><label>Homepage introduction</label><textarea id="editHeroText"></textarea></div>
+    <div class="field"><label>Main screen / hero image</label><input id="heroUpload" type="file" accept="image/*"></div>
+    <div class="field"><label>Our Story heading</label><input id="editStoryTitle"></div><div class="field"><label>Our Story text</label><textarea id="editStoryText"></textarea></div>
+    <div class="field"><label>Our Story image</label><input id="storyUpload" type="file" accept="image/*"></div>
+    <h3 style="font:500 18px Georgia,serif;color:#34463D">Collection / service images</h3>
+    <div class="admin-grid"><div class="field"><label>Sapphire collection image</label><input id="catUpload1" type="file" accept="image/*"></div><div class="field"><label>Colourful gems image</label><input id="catUpload2" type="file" accept="image/*"></div><div class="field"><label>Statement rings image</label><input id="catUpload3" type="file" accept="image/*"></div><div class="field"><label>Fine jewellery image</label><input id="catUpload4" type="file" accept="image/*"></div></div>
+    <div class="admin-actions"><button class="pill" id="saveDesign">Save website design</button></div>
+   </div>
+   <div id="videoTab" class="tab-content hidden">
+    <h3 style="font:500 21px Georgia,serif;color:#34463D">Company video management</h3>
+    <p>Upload the company introduction video directly from your computer or phone. Supported formats: MP4, WebM and OGG. Maximum size 50 MB.</p>
+    <div class="field"><label>Video heading</label><input id="companyVideoTitle" placeholder="Discover LALITH"></div>
+    <div class="field"><label>Upload company video</label><input id="companyVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg"><small id="companyVideoStatus">No new video selected.</small></div>
+    <div class="admin-actions"><button class="pill" id="saveCompanyVideo">Upload and save video</button><button class="pill outline" id="removeCompanyVideo">Remove video</button></div>
+   </div>
+   <div id="collectionsTab" class="tab-content hidden">
+    <h3 style="font:500 21px Georgia,serif;color:#34463D">Collection and service management</h3>
+    <p>Create new collections or service categories. Add a title, description and photograph; they will appear in the Our Collections section on the website.</p>
+    <div id="adminCollectionList" class="admin-products"></div>
+    <hr style="border:0;border-top:1px solid #E7D9BF;margin:20px 0">
+    <h3 id="collectionFormTitle" style="font:500 19px Georgia,serif;color:#34463D">Add a collection / service</h3>
+    <input type="hidden" id="editCollectionId">
+    <div class="field"><label>Collection or service name</label><input id="collectionName" placeholder="e.g. Blue Sapphire Collection"></div>
+    <div class="field"><label>Description</label><textarea id="collectionDescription" placeholder="Describe this collection or service"></textarea></div>
+    <div class="field"><label>Collection image</label><input id="collectionImage" type="file" accept="image/*"></div>
+    <div class="admin-actions"><button class="pill" id="saveCollection">Save collection</button><button class="pill outline" id="clearCollection">Clear form</button></div>
+   </div>
+   <div id="socialTab" class="tab-content hidden">
+    <h3 style="font:500 21px Georgia,serif;color:#34463D">Social media management</h3>
+    <p>Enter the official LALITH social media page links. Saved links appear in the website footer.</p>
+    <div class="field"><label>Facebook page URL</label><input id="socialFacebook" type="url" placeholder="https://facebook.com/yourpage"></div>
+    <div class="field"><label>Instagram profile URL</label><input id="socialInstagram" type="url" placeholder="https://instagram.com/yourprofile"></div>
+    <div class="field"><label>YouTube channel URL</label><input id="socialYoutube" type="url" placeholder="https://youtube.com/@yourchannel"></div>
+    <div class="field"><label>TikTok profile URL</label><input id="socialTiktok" type="url" placeholder="https://tiktok.com/@yourprofile"></div>
+    <div class="field"><label>Snapchat profile URL</label><input id="socialSnapchat" type="url" placeholder="https://snapchat.com/add/yourprofile"></div>
+    <div class="admin-actions"><button class="pill" id="saveSocialLinks">Save social media links</button></div>
+   </div>
+   <div id="contactTab" class="tab-content hidden">
+    <h3 style="font:500 21px Georgia,serif;color:#34463D">Contact information</h3>
+    <div class="field"><label>WhatsApp number (include country code, digits only)</label><input id="whatsappNumber" placeholder="974XXXXXXXX"></div>
+<div class="field"><label>Opening hours</label><input id="openingHoursInput" value="10:00 AM – 10:00 PM"></div><div class="field"><label>Shop location</label><input id="shopLocationInput" value="Old Airport, Qatar"></div>
+    <div class="admin-actions"><button class="pill" id="saveContact">Save contact details</button></div>
+   </div>
+   <div id="securityTab" class="tab-content hidden">
+    <h3 style="font:500 21px Georgia,serif;color:#34463D">Admin password</h3><p>For security, change the password in Cloudflare: Workers &amp; Pages → lalith-website → Settings → Variables and Secrets → ADMIN_PASSWORD.</p>
+   </div>
+   <div class="admin-actions"><button class="pill outline" id="exportData">Export website data</button><label class="pill outline" style="cursor:pointer">Import old backup<input id="importData" type="file" accept="application/json,.json" hidden></label><button class="pill outline" id="logoutBtn">Sign out</button></div>
+  </div>
+ </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
