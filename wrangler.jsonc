@@ -8,6 +8,6 @@
     "run_worker_first": ["/api/*", "/media/*", "/admin", "/admin/"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "lalith-db", "database_id": "PASTE-YOUR-DATABASE-ID-HERE" }
+    { "binding": "DB", "database_name": "lalith-db", "database_id": "7dcb1fb3-2219-410e-b18e-8d565a11328f" }
   ]
 }
